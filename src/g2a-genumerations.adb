@@ -21,6 +21,33 @@ with Glade_Scanner_Io;
 package body G2a.GEnumerations is
 
    ---------------------------------------------------------------------------
+   --  menubutton
+   package Popup_Direction_Enum_IO is new Ada.Text_IO.Enumeration_IO (Popup_Direction_Enum);
+   function Convert_To_Popup_Direction (S : String) return Popup_Direction_Enum is
+      H : Popup_Direction_Enum;
+      L : Positive;
+   begin
+      Popup_Direction_Enum_IO.Get (S, H, L);
+      return H;
+   exception
+      when Ada.Text_IO.Data_Error =>
+         Ada.Text_IO.Put_Line ("Line" & Glade_Scanner_Io.Yy_Line_Number'Image
+                               & ": Unknown enumeration component " & S);
+         return Default_Popup_Direction;
+   end Convert_To_Popup_Direction;
+
+   ---------------------------------------------------------------------------
+   --  viewport
+   function Convert_To_Scroll_Policy (S : String) return Scroll_Policy_Enum is
+   begin
+      if S = "natural" then
+         return Natural_Scroll;
+      else
+         return Default_Scroll_Policy;
+      end if;
+   end Convert_To_Scroll_Policy;
+
+   ---------------------------------------------------------------------------
    --  popover
    function Convert_To_Constrain_To (S : String) return Popover_Constrain_To_Enum is
    begin

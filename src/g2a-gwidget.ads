@@ -112,9 +112,9 @@ package G2a.GWidget is
       V_Align                : Alignment_Enum;
       Margins                : Margin_Array;
       Width_Requested        : Boolean;
-      Width_Request          : Natural;
+      Width_Request          : Integer;
       Height_Requested       : Boolean;
-      Height_Request         : Natural;
+      Height_Request         : Integer;
       Border_Width_Requested : Boolean; --  only for windows
       Border_Width           : Natural; --  only for windows
       Next_Focus             : access all Widget_Block'Class;

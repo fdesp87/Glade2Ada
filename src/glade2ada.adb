@@ -167,6 +167,11 @@ begin
       Ada.Text_IO.Close (G2a.Dump_File);
    end if;
 
+   if G2a.Num_No_IDs > 0 then
+      Ada.Text_IO.Put_Line ("Aborting");
+      GNAT.OS_Lib.OS_Exit (1);
+   end if;
+
    if G2a.Ada_Dir /= null then
       Status := G2a.Emit_Ada.Generate_Ada_Packages;
    end if;

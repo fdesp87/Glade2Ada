@@ -87,6 +87,9 @@ with G2a.GAdjustment;         use G2a.GAdjustment;
 with G2a.GColorButton;        use G2a.GColorButton;
 with G2a.GGrid;               use G2a.GGrid;
 with G2a.GPopover;            use G2a.GPopover;
+with G2a.GPopovermenu;        use G2a.GPopovermenu;
+with G2a.GViewport;           use G2a.GViewport;
+with G2a.GMenubutton;         use G2a.GMenubutton;
 
 package body G2a.Build_Tree is
 
@@ -181,10 +184,20 @@ package body G2a.Build_Tree is
       Cbn : Colorbutton;
       Grd : Grid;
       Pov : Popover;
+      Pom : Popovermenu;
+      Mbt : Menubutton;
       Dtp : Adadatepicker;
       Tmp : Adatimepicker;
+      Vwp : Viewport;
 
    begin
+
+      if ID = "" then
+         Ada.Text_IO.Put_Line ("Line" & Glade_Scanner_Io.Yy_Line_Number'Image
+                               & ": " & GtkObjName
+                               & ": no ID");
+         Num_No_IDs := Num_No_IDs + 1;
+      end if;
 
       if Produce_Log then
          Log (Create_Object, GtkObjName, ID);
@@ -479,10 +492,25 @@ package body G2a.Build_Tree is
             Set_Parent (Pov, Current_Object);
             Set_Current_Object (Pov);
 
+         when Gtk_Popover_Menu        =>
+            Pom.Get_New (ID);
+            Set_Parent (Pom, Current_Object);
+            Set_Current_Object (Pom);
+
+         when Gtk_Menu_Button         =>
+            Mbt.Get_New (ID);
+            Set_Parent (Mbt, Current_Object);
+            Set_Current_Object (Mbt);
+
          when Ada_Date_Picker         =>
             Dtp.Get_New (ID);
             Set_Parent (Dtp, Current_Object);
             Set_Current_Object (Dtp);
+
+         when Gtk_Viewport            =>
+            Vwp.Get_New (ID);
+            Set_Parent (Vwp, Current_Object);
+            Set_Current_Object (Vwp);
 
          when Ada_Time_Picker         =>
             Tmp.Get_New (ID);
@@ -684,8 +712,8 @@ package body G2a.Build_Tree is
       Prop.Get_New (Unq_Name);
       Get_Property (Prop.Name.all, Prop);
 
-      if Current_Object.Gtk_Class = Gtk_Combo_Box or else
-        Current_Object.Gtk_Class = Gtk_Combo_Box_Text
+      if Current_Object.Gtk_Class = Gtk_Combo_Box
+        or else Current_Object.Gtk_Class = Gtk_Combo_Box_Text
       then
          if Unq_Name = "active" then
             Prop.Flavor := Is_Integer;

@@ -62,8 +62,9 @@ package G2a is
 
       --  controls
       Gtk_Button,          Gtk_Check_Button,         Gtk_Color_Button,
-      Gtk_Combo_Box_Text,  Gtk_Entry,           Gtk_File_Chooser_Button,
+      Gtk_Combo_Box_Text,  Gtk_Entry,                Gtk_File_Chooser_Button,
       Gtk_Radio_Button,    Gtk_Spin_Button,          Gtk_Toggle_Button,
+      Gtk_Menu_Button,
 
       --  display
       Gtk_Calendar,        Gtk_Label,                 Gtk_Tree_View,
@@ -104,6 +105,7 @@ package G2a is
       Adjustment_Property,
       Alpha_Property,
       Alignment_Property,
+      Align_With_Property,
       Always_Show_Image_Property,
       Angle_Property,
       App_Paintable_Property,
@@ -137,6 +139,7 @@ package G2a is
       Detail_Height_Rows,
       Detail_Width_Chars,
       Dialog_Property,
+      Direction_Property,
       Double_Buffered_Property,
       Draw_Property,
       Draw_Indicator_Property,
@@ -241,6 +244,8 @@ package G2a is
       Placeholder_Text_Property,
       Pixbuf_Property,
       Pixel_Size_Property,
+      Popover_Property,
+      Popup_Property,
       Popup_Fixed_Width_Property,
       Populate_All_Property,
       Position_Property,
@@ -312,6 +317,7 @@ package G2a is
       Step_Increment_Property,
       Stock_Property,
       Stock_ID_Property,
+      Submenu_Property,
       Tab_Fill_Property,
       Tab_Position_Property,
       Take_Focus_Property,
@@ -341,6 +347,7 @@ package G2a is
       Use_Action_Appearance_Property,
       Use_Fallback_Property,
       Use_Markup_Property,
+      Use_Popover_Property,
       Use_Preview_Label_Property,
       Use_Stock_Property,
       Use_Underline_Property,
@@ -491,4 +498,5 @@ package G2a is
                                                          Non_Processed_Property_Block);
    Non_Processed_Properties : String_Vectors.Vector;
 
+   Num_No_IDs : Integer := 0;
 end G2a;

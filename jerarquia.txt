@@ -5,6 +5,7 @@ Node
 ++			Container
 ++				Bin
 ++                  GtkPopover
+++					GtkPopoverMenu
 ++					GtkScrolledWindow
 ++					GtkToolItem
 ++						GtkSeparatorToolItem
@@ -30,12 +31,14 @@ Node
 ++					GtkRadioButton
 ++					GtkToggleButton
 ++						GtkCheckButton
+++						GtkMenuButton
 ++				GtkMenu_Shell
 ++					GtkMenu
 ++						GtkMenuBar
 ++				GtkToolBar
 ++				GtkTreeView
 ++				GtkNotebook
+++				GtkViewport
 ++			GtkEntry
 ++				GtkSpinButton
 ++			Misc_Record

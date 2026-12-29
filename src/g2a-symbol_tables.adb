@@ -105,6 +105,7 @@ package body G2a.Symbol_Tables is
       Nst.Insert ("GtkHeaderBar", Gtk_Header_Bar);
       Nst.Insert ("GtkStack", Gtk_Stack);
       Nst.Insert ("GtkPopover", Gtk_Popover);
+      Nst.Insert ("GtkPopoverMenu", Gtk_Popover_Menu);
       Nst.Insert ("GtkActionBar", Gtk_Action_Bar);
       Nst.Insert ("GtkAction", Gtk_Action);
       --  controls
@@ -112,6 +113,7 @@ package body G2a.Symbol_Tables is
       Nst.Insert ("GtkButton", Gtk_Button);
       Nst.Insert ("GtkSpinButton", Gtk_Spin_Button);
       Nst.Insert ("GtkToggleButton", Gtk_Toggle_Button);
+      Nst.Insert ("GtkMenuButton", Gtk_Menu_Button);
       Nst.Insert ("GtkCheckButton", Gtk_Check_Button);
       Nst.Insert ("GtkColorButton", Gtk_Color_Button);
       Nst.Insert ("GtkRadioButton", Gtk_Radio_Button);
@@ -406,6 +408,9 @@ package body G2a.Symbol_Tables is
       Wst.Insert ("prev-month", True);
       Wst.Insert ("prev-year", True);
 
+      --  gtkpopupover and gtkpopovermenu
+      Wst.Insert ("closed", True);
+
       --  gtkmenushell
       Wst.Insert ("activate-current", True);
       Wst.Insert ("cancel", True);
@@ -486,6 +491,7 @@ package body G2a.Symbol_Tables is
       Wst.Insert ("adjustment", (Adjustment_Property, Is_Identifier));
       Wst.Insert ("alpha", (Alpha_Property, Is_Integer));
       Wst.Insert ("alignment", (Alignment_Property, Is_Decimal));
+      Wst.Insert ("align-widget", (Align_With_Property, Is_String));
       Wst.Insert ("always-show-image", (Always_Show_Image_Property, Is_Boolean));
       Wst.Insert ("angle", (Angle_Property, Is_Decimal));
       Wst.Insert ("app-paintable", (App_Paintable_Property, Is_Boolean));
@@ -520,6 +526,7 @@ package body G2a.Symbol_Tables is
       Wst.Insert ("default-height", (Default_Height_Property, Is_Integer));
       Wst.Insert ("destroy-with-parent", (Destroy_With_Parent_Property, Is_Boolean));
       Wst.Insert ("double-buffered", (Double_Buffered_Property, Is_Boolean));
+      Wst.Insert ("direction", (Direction_Property, Is_Gtk3_Enum));
       Wst.Insert ("draw", (Draw_Property, Is_Boolean));
       Wst.Insert ("draw-indicator", (Draw_Indicator_Property, Is_Boolean));
       Wst.Insert ("editable", (Editable_Property, Is_Boolean));
@@ -622,6 +629,8 @@ package body G2a.Symbol_Tables is
       Wst.Insert ("page-size", (Page_Size_Property, Is_Decimal));
       Wst.Insert ("pattern", (Pattern_Property, Is_String));
       Wst.Insert ("position", (Position_Property, Is_Integer));
+      Wst.Insert ("popover", (Popover_Property, Is_String));
+      Wst.Insert ("popup", (Popup_Property, Is_String));
       Wst.Insert ("popup-fixed-width", (Popup_Fixed_Width_Property, Is_Boolean));
       Wst.Insert ("populate-all", (Populate_All_Property, Is_Boolean));
       Wst.Insert ("preview-widget", (Preview_Widget_Property, Is_Identifier));
@@ -694,6 +703,7 @@ package body G2a.Symbol_Tables is
       Wst.Insert ("step-increment", (Step_Increment_Property, Is_Decimal));
       Wst.Insert ("stock", (Stock_Property, Is_String));
       Wst.Insert ("stock-id", (Stock_ID_Property, Is_String));
+      Wst.Insert ("submenu", (Submenu_Property, Is_String));
       Wst.Insert ("tab-fill", (Tab_Fill_Property, Is_Boolean));
       Wst.Insert ("tab-pos", (Tab_Position_Property, Is_Gtk3_Enum));
       Wst.Insert ("take-focus", (Take_Focus_Property, Is_Boolean));
@@ -723,6 +733,7 @@ package body G2a.Symbol_Tables is
       Wst.Insert ("use-action-appearance", (Use_Action_Appearance_Property, Is_Boolean));
       Wst.Insert ("use-fallback", (Use_Fallback_Property, Is_Boolean));
       Wst.Insert ("use-markup", (Use_Markup_Property, Is_Boolean));
+      Wst.Insert ("use-popover", (Use_Popover_Property, Is_Boolean));
       Wst.Insert ("use-preview-label", (Use_Preview_Label_Property, Is_Boolean));
       Wst.Insert ("use-stock", (Use_Stock_Property, Is_Boolean));
       Wst.Insert ("use-underline", (Use_Underline_Property, Is_Boolean));

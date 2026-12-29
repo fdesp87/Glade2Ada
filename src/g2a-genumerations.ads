@@ -18,6 +18,16 @@
 
 package G2a.GEnumerations is
 
+   --  menubutton
+   type Popup_Direction_Enum is (None, Up, Down, Left, Right);
+   Default_Popup_Direction : constant Popup_Direction_Enum := Down;
+   function Convert_To_Popup_Direction (S : String) return Popup_Direction_Enum;
+
+   --  viewport
+   type Scroll_Policy_Enum is (Minimum_Scroll, Natural_Scroll);
+   Default_Scroll_Policy : constant Scroll_Policy_Enum := Minimum_Scroll;
+   function Convert_To_Scroll_Policy (S : String) return Scroll_Policy_Enum;
+
    --  popover
    type Popover_Constrain_To_Enum is (No_Constrain, Constrain_To_Window);
    Default_Constrain_To : constant Popover_Constrain_To_Enum := Constrain_To_Window;

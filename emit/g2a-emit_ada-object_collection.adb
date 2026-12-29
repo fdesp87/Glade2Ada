@@ -742,6 +742,18 @@ package body G2a.Emit_Ada.Object_Collection is
          Emit_With_Use ("Gtk_Time_Picker");
       end if;
 
+      if Stat (Gtk_Popover_Menu) > 0 then
+         Emit_With_Use ("Gtk.Popover_Menu");
+      end if;
+
+      if Stat (Gtk_Viewport) > 0 then
+         Emit_With_Use ("Gtk.Viewport");
+      end if;
+
+      if Stat (Gtk_Menu_Button) > 0 then
+         Emit_With_Use ("Gtk.Menu_Button");
+      end if;
+
       Emit_Package_Spec (Capitalized_Filename & "_Pkg.Object_Collection", True);
       TIO.Put_Line (Sp (3) & "type Widget_Collection_Record is new "
                     & "Glib.Object.GObject_Record with record");
